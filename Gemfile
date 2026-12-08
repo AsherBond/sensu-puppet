@@ -15,10 +15,6 @@ group :development, :unit_tests do
   gem 'rake'
   gem 'rspec-puppet',                                              :require => false
   gem 'rspec-puppet-facts',                                        :require => false
-  # facterdb's jgrep dependency calls the legacy JSON.create_id= setter, removed in json 3.0+.
-  # jgrep 1.5.4 is its latest release, with no fix upstream. Only rspec-puppet-facts/facterdb
-  # need this, so pin it here rather than for every bundle context.
-  gem 'json', '< 3.0',                                             :require => false
   gem 'rspec-mocks',                                               :require => false
   gem 'parallel_tests',                                            :require => false
   gem 'puppetlabs_spec_helper',                                    :require => false
@@ -59,14 +55,14 @@ group :documentation do
 end
 
 group :system_tests do
-  gem 'beaker',                       '7.7.0',  :require => false
-  gem 'beaker-docker',                '3.1.3',  :require => false
+  gem 'beaker',                       '7.9.0',  :require => false
+  gem 'beaker-docker',                '3.2.0',  :require => false
   gem 'beaker-module_install_helper', '0.1.7',  :require => false
-  gem 'beaker-puppet',                '4.4.3',  :require => false
+  gem 'beaker-puppet',                '4.4.4',  :require => false
   gem 'beaker-puppet_install_helper', '0.9.4',  :require => false
   gem 'beaker-rspec',                 '9.1.0',  :require => false
   gem 'serverspec',                   '2.43.0', :require => false
-  gem 'simp-beaker-helpers',          '3.1.1',  :require => false
+  gem 'simp-beaker-helpers',          '3.2.0',  :require => false
   # puppet requires ffi at runtime on Windows; it is not in puppet's gemspec so
   # bundler won't include it when BUNDLE_WITHOUT=development excludes the listen chain
   gem 'ffi',                                    :require => false
